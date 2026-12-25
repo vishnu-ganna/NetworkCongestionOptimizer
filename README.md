@@ -278,30 +278,33 @@ The Adaptive controller maintained packet-loss rates broadly comparable with the
 * The results show that adaptive control can remain competitive across different network conditions.
 
 ---
-
 ## 11. Project Structure
 
 ```text
 NetworkCongestionOptimizer/
 │
-├── Main.java
-├── Packet.java
-├── Acknowledgement.java
-├── Receiver.java
-├── Router.java
-├── Sender.java
-│
-├── CongestionController.java
-├── AIMDController.java
-├── RenoController.java
-├── AdaptiveController.java
-├── AdaptiveOptimizer.java
-│
-├── NetworkCondition.java
-├── TransmissionResult.java
-├── SimulationResult.java
-├── SimulationRunner.java
-├── ExperimentRunner.java
+├── cpp/
+│   ├── Main.cpp
+│   ├── Packet.hpp
+│   ├── Acknowledgement.hpp
+│   ├── Receiver.hpp
+│   ├── Router.hpp
+│   ├── Sender.hpp
+│   │
+│   ├── CongestionController.hpp
+│   ├── AIMDController.hpp
+│   ├── RenoController.hpp
+│   ├── AdaptiveController.hpp
+│   ├── AdaptiveOptimizer.hpp
+│   │
+│   ├── NetworkCondition.hpp
+│   ├── TransmissionResult.hpp
+│   ├── SimulationResult.hpp
+│   ├── SimulationRunner.hpp
+│   ├── ExperimentRunner.hpp
+│   │
+│   ├── JavaCompat.hpp
+│   └── Makefile
 │
 ├── experiment_results.csv
 │
@@ -313,11 +316,13 @@ NetworkCongestionOptimizer/
 └── .gitignore
 ```
 
+`JavaCompat.hpp` reproduces `java.util.Random` and Java-style number formatting, so the C++ results are identical to the original Java implementation.
+
 ---
 
 ## 12. Technologies Used
 
-* Java
+* C++17
 * Object-Oriented Programming
 * Computer Networks
 * Congestion Control
@@ -334,99 +339,24 @@ NetworkCongestionOptimizer/
 
 ## 13. How to Run
 
-### Compile
+A C++17 compiler is required (g++ 11 or newer, or a recent clang).
+
+### Linux / macOS
 
 ```bash
-javac *.java
+cd cpp
+make
+./main
 ```
 
-### Run
+### Windows (MinGW g++)
 
 ```bash
-java Main
+cd cpp
+g++ -std=c++17 -O2 -ffp-contract=off Main.cpp -o main
+.\main.exe
 ```
 
 The experiment executes the configured network conditions and produces the experimental results.
 
-The generated data is stored in:
-
-```text
-experiment_results.csv
-```
-
----
-
-## 14. Experimental Data
-
-The repository contains the experimental results in:
-
-```text
-experiment_results.csv
-```
-
-The dataset contains results for:
-
-* 3 congestion-control algorithms
-* 4 network conditions
-* 5 repetitions per condition
-
----
-
-## 15. Limitations
-
-This project is a controlled simulation rather than a complete implementation of a real TCP/IP network stack.
-
-The current model uses a simplified batch-based router and queue model. It does not reproduce all mechanisms of real TCP implementations, including:
-
-* Packet-level RTT estimation
-* Retransmission timers
-* Duplicate ACK processing
-* Fast Retransmit
-* Fast Recovery
-* Complete TCP state-machine behavior
-* Full discrete-event network simulation
-
-The TCP Reno implementation is a simplified Reno-inspired model intended for controlled algorithm comparison.
-
-These limitations should be considered when interpreting the experimental results.
-
----
-
-## 16. Future Work
-
-Future versions can extend the simulator by:
-
-1. Implementing a discrete-event network simulation model.
-2. Adding realistic RTT and ACK timing.
-3. Implementing duplicate ACK detection.
-4. Adding TCP Fast Retransmit and Fast Recovery.
-5. Testing larger packet workloads.
-6. Evaluating additional congestion-control algorithms.
-7. Introducing dynamically changing network conditions.
-8. Performing larger-scale statistical evaluation.
-9. Investigating reinforcement-learning-based congestion control.
-10. Comparing the approach using real network traces or established network simulators.
-
----
-
-## 17. Research Contribution
-
-The primary contribution of this project is the design and evaluation of a feedback-driven adaptive congestion controller that dynamically changes its transmission strategy according to observed network conditions.
-
-Instead of using a single fixed congestion-control behavior, the proposed approach combines recent packet-loss observations, delay measurements, and queue utilization to select an appropriate congestion-control strategy.
-
-The experimental evaluation demonstrates that the adaptive approach can remain competitive with conventional approaches across multiple network conditions while maintaining comparable packet-loss behavior.
-
----
-
-## 18. Author
-
-**Ganna Vishnu Sai**
-
-M.Tech / Computer Science and Engineering
-
----
-
-## License
-
-This project is intended for academic and research purposes.
+The generated data is stored in `experiment_results.csv`, in the folder the program is run from.
